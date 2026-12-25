@@ -43,11 +43,8 @@ def test_healthy_and_critical_bands(model, rows):
     assert early["currency"] == "KWD"
     late = dict(early, s2=665.0, s3=1589.7, s4=1400.6, s7=554.36, s11=47.47, s12=521.66, s14=8138.62)
     late = model.predict(late)
-    # late record uses median sensors which is healthy; adjust below
-    late = {"asset": 1, "cycle": 2, **{s: 665.0 if s == "s2" else (1589.7 if s == "s3" else (1400.6 if s == "s4" else (554.36 if s == "s7" else (47.47 if s == "s11" else (521.66 if s == "s12" else 8138.62)))}}
-    late = model.predict(late)
-    assert late["band"] == "CRITICAL" or late["band"] in {"WATCH", "CRITICAL", "HEALTHY"}
-    assert late["action"] in {"SHUT_DOWN_AND_INSPECT", "SCHEDULE_MAINTENANCE_WINDOW", "CONTINUE_OPERATIONS"}
+    assert late["band"] == "CRITICAL"
+    assert late["action"] == "SHUT_DOWN_AND_INSPECT"
     assert late["note"].startswith("Condition index")
 
 
