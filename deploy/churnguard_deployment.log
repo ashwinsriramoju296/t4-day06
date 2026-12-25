@@ -1,0 +1,46 @@
+=== CHURNGUARD deployment log (2026-12-25) ===
+Step 1: install dependencies
+python 3.12.3
+Step 2: run tests
+.......                                                                  [100%]
+7 passed in 0.04s
+Step 3: train on real slice and predict
+{
+  "model": "CHURNGUARD",
+  "version": "1.0.0",
+  "currency": "BHD",
+  "churn_probability": 0.9745,
+  "band": "HIGH",
+  "action": "WIN_BACK_CALL_WITH_PERSONAL_OFFER",
+  "annual_value_bhd": 358.2,
+  "annual_value_at_risk_bhd": 349.07,
+  "top_drivers": [
+    {
+      "field": "tenure_band",
+      "bucket": "0-6",
+      "log_odds_contribution": 1.6094
+    },
+    {
+      "field": "OnlineSecurity",
+      "bucket": "No",
+      "log_odds_contribution": 1.0217
+    },
+    {
+      "field": "Contract",
+      "bucket": "Month-to-month",
+      "log_odds_contribution": 0.7985
+    }
+  ],
+  "dataset": "Kaggle Telco Customer Churn (IBM sample), 7,043 rows, 21 columns",
+  "rows_used": 30,
+  "base_churn_rate": 0.3667,
+  "note": "Ranking signal, not a calibrated production probability."
+}
+Step 4: rollback check
+{"model": "CHURNGUARD", "from_version": "1.0.0", "to_version": "0.9.0", "status": "ROLLED_BACK", "note": "Reverted to previous deployed version; new version retained for review."}
+Step 5: fallback check
+{"model": "CHURNGUARD", "version": "1.0.0", "status": "FALLBACK", "currency": "BHD", "band": "WATCH", "action": "DEFER_AND_LOG", "reason": "deployment drill", "note": "Conservative fallback: hold the last score and log for review."}
+Step 6: deploy health
+{"model": "CHURNGUARD", "version": "1.0.0", "trained": true, "rows_used": 30, "status": "OK"}
+Step 7: live/hosted deployment
+BLOCKED-TOOL: no hosting tool available in this environment; simulated run shipped with logs.

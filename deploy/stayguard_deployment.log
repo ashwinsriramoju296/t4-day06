@@ -1,0 +1,47 @@
+=== STAYGUARD deployment log (2026-12-25) ===
+Step 1: install dependencies
+python 3.12.3
+Step 2: run tests
+.......                                                                  [100%]
+7 passed in 0.03s
+Step 3: train on real slice and predict
+{
+  "model": "STAYGUARD",
+  "version": "1.0.0",
+  "currency": "EUR",
+  "berth_ref": "B-0",
+  "no_show_probability": 0.1898,
+  "band": "LOW",
+  "action": "CONFIRM_AS_BOOKED",
+  "berth_value_eur": 0.0,
+  "value_at_risk_eur": 0.0,
+  "top_drivers": [
+    {
+      "field": "lead_band",
+      "bucket": "181+",
+      "log_odds_contribution": 0.5878
+    },
+    {
+      "field": "special_requests_band",
+      "bucket": "0",
+      "log_odds_contribution": 0.146
+    },
+    {
+      "field": "customer_type",
+      "bucket": "Transient",
+      "log_odds_contribution": 0.1178
+    }
+  ],
+  "dataset": "Kaggle Hotel Booking Demand, Antonio, Almeida, Nunes, Data in Brief 2019, 119,390 rows, 32 columns",
+  "rows_used": 30,
+  "base_no_show_rate": 0.1333,
+  "note": "Ranking signal, not a calibrated production probability."
+}
+Step 4: rollback check
+{"model": "STAYGUARD", "from_version": "1.0.0", "to_version": "0.9.0", "status": "ROLLED_BACK", "note": "Reverted to previous deployed version; new version retained for review."}
+Step 5: fallback check
+{"model": "STAYGUARD", "version": "1.0.0", "status": "FALLBACK", "currency": "EUR", "band": "WATCH", "action": "DEFER_AND_LOG", "reason": "deployment drill", "note": "Conservative fallback: hold the last score and log for review."}
+Step 6: deploy health
+{"model": "STAYGUARD", "version": "1.0.0", "trained": true, "rows_used": 30, "status": "OK"}
+Step 7: live/hosted deployment
+BLOCKED-TOOL: no hosting tool available in this environment; simulated run shipped with logs.

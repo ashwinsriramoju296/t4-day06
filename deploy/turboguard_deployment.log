@@ -1,0 +1,45 @@
+=== TURBOGUARD deployment log (2026-12-25) ===
+Step 1: install dependencies
+python 3.12.3
+Step 2: run tests
+......                                                                   [100%]
+6 passed in 0.08s
+Step 3: train on real slice and predict
+{
+  "model": "TURBOGUARD",
+  "version": "1.0.0",
+  "currency": "KWD",
+  "asset": 1,
+  "cycle": 1,
+  "health_score": 2.541,
+  "band": "WATCH",
+  "action": "SCHEDULE_MAINTENANCE_WINDOW",
+  "top_deviation_sensors": [
+    {
+      "sensor": "s14",
+      "value": 8138.62,
+      "deviation_score": 2.558
+    },
+    {
+      "sensor": "s2",
+      "value": 641.82,
+      "deviation_score": 2.524
+    },
+    {
+      "sensor": "s11",
+      "value": 47.47,
+      "deviation_score": 2.05
+    }
+  ],
+  "dataset": "NASA C-MAPSS Turbofan Engine Degradation Simulation Data Set, NASA Ames PCoE, Saxena & Goebel 2008",
+  "rows_used": 30,
+  "note": "Condition index from sensor deviation only; not a remaining-useful-life claim."
+}
+Step 4: rollback check
+{"model": "TURBOGUARD", "from_version": "1.0.0", "to_version": "0.9.0", "status": "ROLLED_BACK", "note": "Reverted to previous deployed version; new version retained for review."}
+Step 5: fallback check
+{"model": "TURBOGUARD", "version": "1.0.0", "status": "FALLBACK", "currency": "KWD", "band": "WATCH", "action": "DEFER_AND_LOG", "reason": "deployment drill", "note": "Conservative fallback: hold the last good reading and log for review."}
+Step 6: deploy health
+{"model": "TURBOGUARD", "version": "1.0.0", "trained": true, "rows_used": 30, "status": "OK"}
+Step 7: live/hosted deployment
+BLOCKED-TOOL: no hosting tool available in this environment; simulated run shipped with logs.
